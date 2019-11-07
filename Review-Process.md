@@ -42,11 +42,3 @@
 - Only relevant vendors need to approve
     - e.g. A sample makes use of a feature or technique applicable only to 2 vendors. Only those 2 particular vendors need to approve, others do not need to vote.
 
-### Full Flow
-1. Draft sample is submitted
-2. Draft sample is checked it follows basic guidelines laid out by the Working Group (should be automated)
-3. Email goes out to all representatives for 2 week review period 
-    1. Representatives may ask questions, comment and vote during this period
-4. After 2 weeks 
-    1. Approved - if the draft sample has the necessary votes as per above voting guidelines, it is merged
-    2. Returned - if the draft sample does not have the necessary votes as per above voting guidelines, the submitting party is notified and can view the comments + feedback. They can then make necessary changes.

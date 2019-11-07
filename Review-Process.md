@@ -20,6 +20,8 @@
     - **You must state why you are holding the sample**
 **- Approvals must be stated clearly in a comment with "Approved" and rejections must include the word "Rejected". This will ensure that the repo bot behaves correctly.**
 
+Please contact kris@khronos.org with any questions about the review process.
+
 ## For Khronos members
 
 ### Key Points:
@@ -42,3 +44,4 @@
 - Only relevant vendors need to approve
     - e.g. A sample makes use of a feature or technique applicable only to 2 vendors. Only those 2 particular vendors need to approve, others do not need to vote.
 
+Please contact kris@khronos.org with any questions about the review process.

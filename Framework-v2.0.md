@@ -15,6 +15,7 @@ Framework v2.0 aims to:
 - [Outdated PRs](#outdated-prs)
 - [Closed PRs](#closed-prs)
 - [Open PRs](#open-prs)
+- [Road map](#road-map)
 - [Component](#component)
     - [File Structure](#file-structure)
     - [Register the Component](#register-the-component)

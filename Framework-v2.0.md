@@ -68,6 +68,25 @@ PRs are listed in the order of review and merging. If you are able to review the
 - [#598](https://github.com/KhronosGroup/Vulkan-Samples/pull/598) Image Assets - Adds image loaders as a component
 - [#619](https://github.com/KhronosGroup/Vulkan-Samples/pull/619) Scene Graph + Gltf Loader - Adds an ECS-backed Scene Graph and a GLTF Loader to load a simple model
 
+## Road map
+
+- [x] Add a dynamic event system
+- [x] Add a VFS
+- [x] Clean up CMake build system and macros
+- [x] Add basic windows 
+- [ ] Add Image Loaders (pending review)
+- [ ] Add GLTF Loader (pending review)
+- [ ] Add Scene Graph (pending review)
+- [ ] Add dynamic sample loader (pending review / stale)
+- [ ] Add a Vulkan Context Builder (pending review)
+- [ ] Add compile time shader variant generation
+- [ ] Add compile time shader reflection and type safe shader usage
+- [ ] Add compile time descriptor set layout generation
+- [ ] Add Vulkan Queue management
+- [ ] Add Vulkan Pools (Memory, Image)
+- [ ] Add Swapchain (Headless + KHR rendering)
+- [ ] Add dynamic render graph with memory aliasing (design complete but not implemented)
+- [ ] Plan for a transition from the old framework to the new framework on a per sample basis
 
 ## Component
 

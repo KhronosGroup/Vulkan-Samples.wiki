@@ -9,14 +9,30 @@ Framework v2.0 aims to:
 - Remove coupling between components (currently everything is coupled and hard to test)
 - Not effect current samples development (development of v2.0 should not directly impact any current samples development)
 
+
+## Table of Contents <!-- omit in toc -->
 - [Development Process](#development-process)
 - [Outdated PRs](#outdated-prs)
 - [Closed PRs](#closed-prs)
 - [Open PRs](#open-prs)
-- [Components](#components)
+- [Component](#component)
     - [File Structure](#file-structure)
     - [Register the Component](#register-the-component)
     - [Register a Test](#register-a-test)
+- [Components](#components)
+  - [Common](#common)
+  - [Events](#events)
+    - [Channels](#channels)
+    - [Event Bus](#event-bus)
+    - [Event Pipelines](#event-pipelines)
+    - [Summary](#summary)
+  - [Platform](#platform)
+  - [Scene Graph](#scene-graph)
+  - [Asset Loading](#asset-loading)
+  - [Virtual Filesystem (VFS)](#virtual-filesystem-vfs)
+  - [Windows](#windows)
+  - [Shader Compilation](#shader-compilation)
+  - [Vulkan Framework](#vulkan-framework)
 
 
 ## Development Process

@@ -34,6 +34,11 @@ Framework v2.0 aims to:
   - [Windows](#windows)
   - [Shader Compilation](#shader-compilation)
   - [Vulkan Framework](#vulkan-framework)
+    - [Vulkan Context](#vulkan-context)
+    - [Vulkan Pools](#vulkan-pools)
+    - [Vulkan Swapchain](#vulkan-swapchain)
+    - [Vulkan Pipelines](#vulkan-pipelines)
+  - [Render Graph](#render-graph)
 
 
 ## Development Process
@@ -380,4 +385,49 @@ TODO: Add shader compilation example
 
 ### Vulkan Framework
 
-TODO: Add Vulkan Framework example
+#### Vulkan Context
+
+The Vulkan Context represents the core Vulkan state in any application. The Instance, Physical Device, Logical Device and Queues are all managed by the Vulkan Context. The Vulkan Context can be created by using the ContextBuilder.
+
+```cpp
+vulkan::ContextBuilder builder;
+
+builder
+    .configure_instance()
+    .application_info(vulkan::default_application_info(VK_API_VERSION_1_2))
+    .enable_validation_layers()
+    .enable_debug_logger()
+    .done();
+
+builder
+    .select_gpu()
+    .score_device(
+        vulkan::scores::combined_scoring({
+            vulkan::scores::device_preference({VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU, VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU, VK_PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU}),
+            vulkan::scores::has_queue(VK_QUEUE_GRAPHICS_BIT, 1),
+        }))
+    .done();
+
+builder
+    .configure_device()
+    .enable_queue(VK_QUEUE_GRAPHICS_BIT, 1)
+    .done();
+
+vulkan::ContextPtr context = builder.build();
+```
+
+The ContextBuilder is composed of nested builders. The `InstanceBuilder` configures the Vulkan Instance, layers and extensions. The `PhysicalDeviceBuilder` selects a Physical Device from the available devices using scoring mechanisms defined by the user. The `DeviceBuilder` configures the Logical Device and Queues.
+
+In the future it may make sense to add a `QueueBuilder` which allows the user to configure the Queues and their priorities and abstracts both the Physical Device queue selection and the Logical Device queue creation.
+
+If a Context can not be created then an exception will be thrown
+
+#### Vulkan Pools
+
+#### Vulkan Swapchain
+
+#### Vulkan Pipelines
+
+### Render Graph
+
+The render graph is built on-top of the Vulkan Framework. This is the core interface used to define and queue work on the GPU... TODO: Add more details and examples here

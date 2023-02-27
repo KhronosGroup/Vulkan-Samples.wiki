@@ -431,3 +431,59 @@ If a Context can not be created then an exception will be thrown
 ### Render Graph
 
 The render graph is built on-top of the Vulkan Framework. This is the core interface used to define and queue work on the GPU... TODO: Add more details and examples here
+
+## Building a Sample
+
+```cpp
+EXPORT_CLIB int sample_main(PlatformContext *platform_context)
+{
+  // configure context for sample
+	vulkan::ContextBuilder builder;
+
+	builder
+	    .configure_instance()
+	    .application_info(vulkan::default_application_info(VK_API_VERSION_1_2))
+	    .enable_validation_layers()
+	    .enable_debug_logger()
+	    .done();
+
+	builder
+	    .select_gpu()
+	    .score_device(
+	        vulkan::scores::combined_scoring({
+	            vulkan::scores::device_preference({VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU, VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU, VK_PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU}),
+	            vulkan::scores::has_queue(VK_QUEUE_GRAPHICS_BIT, 1),
+	        }))
+	    .done();
+
+	builder
+	    .configure_device()
+	    .enable_queue(VK_QUEUE_GRAPHICS_BIT, 1)
+	    .done();
+
+	vulkan::ContextPtr context = builder.build();
+
+  // get filesystem
+  // the naming of this function is poor and we could always allocate the filesystem in main... for now this is the pattern
+  auto fs = vfs::_default(platform_context);
+  // possibly this in the future?
+  // auto fs = platform_context->fs();
+
+  // load scene
+  auto registry = sg::create_registry();
+  sg::NodePtr model_root;
+
+  GltfLoader loader{registry};
+  loader.load_from_file("Model Name", fs, "assets/models/scene.gltf", &model_root);
+
+  
+  // creating vulkan meshes
+  // a system that finds all meshes in the scene and allocates a vulkan::Mesh for them
+  vulkan::systems::allocate_vulkan_meshes(context, registry);
+
+  // event loop
+  EventPipeline pipeline;
+  // ... define sample event pipeline and add systems (we can also add vulkan systems)
+  // ... the default samples may decide to use default pipeline configurations
+}
+```
